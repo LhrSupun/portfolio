@@ -29,6 +29,17 @@
     try { feature(); } catch (err) { console.error(err); }
   };
 
+  // ---- extra font families (lazy-loaded when the tweaks panel is first opened) ----
+  const EXTRA_FONTS_URL = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap';
+  const loadExtraFonts = () => {
+    if (document.getElementById('extra-fonts')) return;
+    const link = document.createElement('link');
+    link.id = 'extra-fonts';
+    link.rel = 'stylesheet';
+    link.href = EXTRA_FONTS_URL;
+    document.head.appendChild(link);
+  };
+
   // ---- state ----
   // a saved value only counts if the tweaks UI still offers it
   const optionsFor = (key) =>
@@ -150,6 +161,7 @@
 
   const openPanel = () => {
     if (!panel) return;
+    loadExtraFonts();
     panel.hidden = false;
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
   };
