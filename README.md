@@ -29,6 +29,7 @@ Open **`index.html`** and edit text inline. Search for these markers:
 | Jobs                      | one `<li class="job">` per role inside `#experience`          |
 | Stack groups              | `<article class="card bento__…">` blocks inside `#stack`      |
 | Proficiency               | `.levels` list — add `class="on"` to as many pips as apply    |
+| Selected work             | one `<li class="work__item card">` per project inside `#work`  |
 | Education                 | `<li class="job">` inside `#education`                        |
 | Email                     | `.contact__email` `href`/value and the copy button `data-copy` |
 | Social / resume links     | `<ul class="links">` inside `#contact`, `.socials` in the hero |
@@ -38,9 +39,6 @@ and `jobTitle` / `worksFor` in the JSON-LD block in `<head>`.
 
 Two values keep themselves current: the years of experience (counted from
 `data-years-since="2021-03"`) and the local time (Sri Lanka).
-
-A **selected work** section is in `index.html` but commented out. Fill in the
-cards, uncomment it and add a `work` link to the nav.
 
 ## How to change the look
 
