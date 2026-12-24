@@ -56,7 +56,7 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" />
   </noscript>
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -136,7 +136,8 @@
         <span class="nav__pill" aria-hidden="true"></span>
         <a href="#about">about</a>
         <a href="#experience">experience</a>
-        <a href="#stack">stack</a>
+        <a href="#stack" class="nav__optional--phone">stack</a>
+        <a href="#work">work</a>
         <a href="#education" class="nav__optional">education</a>
         <a href="#contact">contact</a>
       </nav>
@@ -582,11 +583,9 @@
       </div>
     </section>
 
-    <!-- SELECTED WORK — hidden for now (placeholder cards). To show again:
-         uncomment the block below, add a `work` link to the nav, and renumber
-         the sections after it (education 05, contact 06).
-         Fill each card (problem → what you built → stack → outcome/link) first. -->
-    <!--
+    <!-- SELECTED WORK
+         One <li class="work__item card"> per project.
+         Problem → what you built → outcome, then real code/live links. -->
     <section id="work" class="section" aria-labelledby="work-title">
       <div class="container section__inner">
         <header class="section__head">
@@ -598,76 +597,34 @@
           <ol class="work" data-glow>
             <li class="work__item card" data-reveal>
               <div class="work__head">
-                <h3 class="work__title">Autonomous UAV mission control</h3>
-                <span class="work__tags">ROS2 · ArduPilot · MAVLink · Gazebo</span>
+                <h3 class="work__title">Multi-drone SLAM simulator</h3>
+                <span class="work__tags">SLAM · multi-robot · JavaScript · MCAP</span>
               </div>
               <p class="work__desc">
-                [ Replace: the problem this solved, what you built (e.g. a ROS2
-                mission/telemetry pipeline simulated in Gazebo), and the outcome —
-                flight time, autonomy level, or what shipped. ]
+                Indoor drones have no GPS, so their position estimates drift and
+                their maps stop lining up. This browser simulator runs 2 to 8
+                drones with noisy sensors and drifting odometry. They correct
+                themselves with scan matching and inter-drone ranging, and merge
+                maps when in range. Across 36 test missions they mapped at least
+                96% of each floor plan and finished within about 2 grid cells of
+                their true position. Based on ideas from ETH Zurich&rsquo;s
+                Nano-&#8288;C-&#8288;SLAM.
               </p>
               <div class="work__links">
-                <a href="#" target="_blank" rel="noopener">code <span aria-hidden="true">↗</span></a>
-                <a href="#" target="_blank" rel="noopener">writeup <span aria-hidden="true">↗</span></a>
-              </div>
-            </li>
-
-            <li class="work__item card" data-reveal>
-              <div class="work__head">
-                <h3 class="work__title">Containerized platform on Azure AKS</h3>
-                <span class="work__tags">Azure · Kubernetes · Docker · GitHub Actions</span>
-              </div>
-              <p class="work__desc">
-                [ Replace: a cloud/DevOps project — services you containerized and
-                deployed to AKS, the CI/CD pipeline, and the result (deploy time,
-                uptime, scale, cost). ]
-              </p>
-              <div class="work__links">
-                <a href="#" target="_blank" rel="noopener">code <span aria-hidden="true">↗</span></a>
-                <a href="#" target="_blank" rel="noopener">live <span aria-hidden="true">↗</span></a>
-              </div>
-            </li>
-
-            <li class="work__item card" data-reveal>
-              <div class="work__head">
-                <h3 class="work__title">[ Web product — replace with a real one ]</h3>
-                <span class="work__tags">TypeScript · React · Node · Postgres</span>
-              </div>
-              <p class="work__desc">
-                [ Replace: a full-stack web app you shipped — the problem, the
-                architecture, and impact (users, performance, what it replaced). ]
-              </p>
-              <div class="work__links">
-                <a href="#" target="_blank" rel="noopener">code <span aria-hidden="true">↗</span></a>
-                <a href="#" target="_blank" rel="noopener">live <span aria-hidden="true">↗</span></a>
-              </div>
-            </li>
-
-            <li class="work__item card" data-reveal>
-              <div class="work__head">
-                <h3 class="work__title">ESP32 sensor telemetry node</h3>
-                <span class="work__tags">ESP32 · Arduino · C++ · sensors</span>
-              </div>
-              <p class="work__desc">
-                [ Replace: an embedded build — the hardware, what it sensed/
-                controlled, how it talked to the rest of the system, and the
-                result. ]
-              </p>
-              <div class="work__links">
-                <a href="#" target="_blank" rel="noopener">code <span aria-hidden="true">↗</span></a>
+                <a href="https://lhrsupun.github.io/cslam/" target="_blank" rel="noopener">live <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/LhrSupun/cslam" target="_blank" rel="noopener">code <span aria-hidden="true">↗</span></a>
               </div>
             </li>
           </ol>
         </div>
       </div>
     </section>
-    -->
 
     <!-- EDUCATION -->
     <section id="education" class="section" aria-labelledby="education-title">
       <div class="container section__inner">
         <header class="section__head">
-          <span class="section__index">04</span>
+          <span class="section__index">05</span>
           <h2 id="education-title" class="section__title">education</h2>
         </header>
 
@@ -694,7 +651,7 @@
     <section id="contact" class="section" aria-labelledby="contact-title">
       <div class="container section__inner">
         <header class="section__head">
-          <span class="section__index">05</span>
+          <span class="section__index">06</span>
           <h2 id="contact-title" class="section__title">contact</h2>
         </header>
 
